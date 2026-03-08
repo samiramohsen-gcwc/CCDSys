@@ -1,0 +1,113 @@
+
+<div [@routerTransition]>
+<sub-header [title]="'CreateNewFieldRecord' | localize" [description]="'' | localize">
+    <div role="actions">
+        <div role="actions" class="pg-actions">
+            <document-actions [form]="FieldRecordCreateForm" [isSavingEnabled]="true" [saving]="saving"
+                [backRouterLink]="['/app/CompanyData/data-field-record']">
+            </document-actions>
+        </div>
+    </div>
+</sub-header>
+
+<div id="kt_content_container" class="container-fluid">
+    <div class="card card-customuser gutter-b">
+        <div class="card-body">
+        <form #FieldRecordCreateForm="ngForm" (ngSubmit)="save()" autocomplete="off">
+            <div class="row mt-5 mb-5">
+            <div class="row mb-5">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                           <label class="form-label" for="date">{{l("financialYear")}} *</label>
+            <!-- <kendo-datepicker #uploadDateInput id="date" name="date" [(ngModel)]="FieldRecord.date" required placeholder="Choose a date ...">
+            </kendo-datepicker> -->
+            <!-- <kendo-datepicker class="w-100" #uploadDateInput [readOnlyInput]="true" 
+            calendarType="classic" id="uploadDateFrom" name="uploadDateFrom" [(ngModel)]="selectedDate">
+            </kendo-datepicker> 
+            <validation-messages [formCtrl]="uploadDateInput"></validation-messages>-->
+            <data-financial-year-combo class="mr-1" id="FinancialYearId" name="FinancialYearId" #financialYearIdinput="ngModel" 
+            [(ngModel)] = "FieldRecord.dataFinancialYear" placeholder="اختر السنة المالية">
+
+            </data-financial-year-combo>
+            <validation-messages [formCtrl]="financialYearIdinput"></validation-messages>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                           <label class="form-label" for="date" [hidden]="FieldRecord.dataTypeId!='1'">{{l("dataMonth")}} *</label>
+            <data-month-combo class="mr-1" id="DataMonth" name="DataMonth" #DataMonthinput="ngModel" 
+            [(ngModel)] = "selectedMonth" placeholder="اختر الشهر" [hidden]="FieldRecord.dataTypeId!='1'" >
+
+            </data-month-combo>
+            <validation-messages [formCtrl]="DataMonthinput"></validation-messages>
+
+            <label class="form-label" for="quarter" [hidden]="FieldRecord.dataTypeId!='2'">{{l("quarter")}} </label>
+            <data-quarter-combo id="quarter" name="quarter" class="mr-1" #quarterinput="ngModel" [(ngModel)] = "selectedQuarter" 
+            placeholder="اختر الربع" [hidden]="FieldRecord.dataTypeId!='2'">
+                    </data-quarter-combo>
+                    <validation-messages [formCtrl]="quarterinput"></validation-messages>
+                                        </div>
+                                    </div>
+            </div>
+            <div class="row mb-5">
+                <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label" for="categoryId">{{l("categoryId")}} *</label>
+        <data-category-combo  class="mr-1" id="categoryId" name="categoryId" [(ngModel)]="selectedCategoryId" placeholder="اختر التصنيف">
+        </data-category-combo>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label" for="typeId">{{l("typeId")}} *</label>
+            <data-type-combo class="mr-1" id="typeId" name="typeId" #typeIdinput="ngModel"
+            [(ngModel)] = "FieldRecord.dataTypeId" placeholder="اختر النوع" disabled>
+            </data-type-combo>
+            <validation-messages [formCtrl]="typeIdinput"></validation-messages>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label" for="quarter">{{l("quarter")}} *</label>
+            <data-quarter-combo id="quarter" name="quarter" class="mr-1" [(ngModel)] = "FieldRecord.quarter"  [disabled]="type!='2'">
+                    </data-quarter-combo>
+                                        </div>
+                                    </div> -->
+            </div>
+            <div class="row mb-5">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                           <label class="form-label" for="field">{{l("field")}} *</label>
+            <data-field-combo id="field" name="field" class="mr-1" #fieldIdinput [(ngModel)] = "FieldRecord.dataFieldId" 
+            [typeId] = "FieldRecord.dataTypeId" [categoryId] = "selectedCategoryId" placeholder="اختر الحقل" required>
+            </data-field-combo>
+            <validation-messages [formCtrl]="fieldIdinput"></validation-messages>
+                                    </div>
+                                </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label" for="value">{{l("value")}} *</label>
+            <input id="value" #valueinput="ngModel"
+                    type="text" name="value"
+                    class="form-control" [(ngModel)]="FieldRecord.value" placeholder="سجل القيمة" required />
+                                        </div>
+                                    </div>
+            </div>
+            <div class="row mb-3 mt-5">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                    <label class="form-label" for="note">{{l("note")}} </label>
+            <input id="note" #noteinput="ngModel"
+                    type="text" name="note"
+                    class="form-control" [(ngModel)]="FieldRecord.note"
+                    maxlength="300" placeholder="سجل الملاحظات" />
+                                    </div>
+                                </div>
+            </div>
+            </div>
+        </form>
+        </div>
+    </div>
+    </div>
+</div>
+

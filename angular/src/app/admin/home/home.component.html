@@ -1,0 +1,30 @@
+<div [@routerTransition]>
+    <sub-header
+            [title]="l('HomePage')"
+            [description]="l('HomePageDiscription')">
+        <div role="actions">
+        </div>
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+        <!--begin::Row-->
+        <div class="row g-5 g-xl-8">
+            <div class="col-xl-4" *ngFor="let item of this.DataCategory; trackBy: trackById">
+                <!--begin::Statistics Widget 1-->
+                <div class="card bgi-no-repeat card-xl-stretch mb-xl-8"
+                    style="background-position: right top; background-size: 30% auto; background-image: url(assets/metronic/media/svg/shapes/abstract-4.svg)">
+                    <!--begin::Body-->
+                    <div class="card-body">
+                        <i class="bi bi-star-fill text-warning fs-2"></i> &nbsp;&nbsp;&nbsp;
+                        <a (click)="showDataFieldRecord(item.value)" class="card-title fw-bolder text-muted text-hover-primary fs-4">{{ item.label }}</a>
+                        <!--<div class="fw-bolder text-primary my-6">3:30PM - 4:20PM</div>
+                        <p class="text-dark-75 fw-bold fs-5 m-0">Click to display {{ item.label }} data
+                            <br/>and will capture readers</p>-->
+                    </div>
+                    <!--end::Body-->
+                </div>
+                <!--end::Statistics Widget 1-->
+            </div>
+        </div>
+        <!--end::Row-->
+    </div>
+</div>

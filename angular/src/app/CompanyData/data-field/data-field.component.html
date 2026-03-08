@@ -1,0 +1,110 @@
+
+<div [@routerTransition]>
+    <sub-header [title]="'FieldTitle' | localize">
+      <div role="actions">
+        <button (click)="createDataField()" class="btn btn-sm btn-flex btn-light-primary fw-bolder"
+        [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataFields.Create')">
+          <i class="fa-duotone fa-plus"></i> {{"FieldCreateNew" | localize}}
+        </button>
+      </div>
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+      <div class="card card-customuser gutter-b">
+        <div class="card-body">
+          <form class="form" autocomplete="new-password">
+            <div>
+              <div class="row align-items-center mb-4">
+                <div class="col-xl-4">
+                  <div class="form-group m-form__group align-items-center">
+                    <div class="input-group input-group-solid mb-5">
+                      <input [(ngModel)]="filterText" name="filterText" autoFocus class="form-control" [placeholder]="l('SearchWithThreeDot')"
+                        type="text">
+                      <button (click)="getDataFields()" class="btn btn-icon btn-light-primary" type="submit">
+                        <i class="fas fa-search" [attr.aria-label]="l('Search')"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xl-4">
+                  <div class="form-group m-form__group align-items-center">
+                    <label class="form-label" for="category">{{l("Source")}} *</label>
+                    <data-source-combo class="mr-1" id="source" name="source" [(ngModel)]="source" (ngModelChange)="getDataFields()"
+                                        placeholder="اختر المصدر">
+                    </data-source-combo>
+                  </div>
+                </div>
+                <div class="col-xl-4">
+                  <div class="form-group m-form__group align-items-center">
+                     <label class="form-label" for="category">{{l("category")}} *</label>
+        <data-category-combo  class="mr-1" id="category" name="category" [(ngModel)]="category" (ngModelChange)="getDataFields()"
+        placeholder="اختر التصنيف">
+        </data-category-combo>
+                  </div>
+                </div>
+              </div>
+              <div class="row align-items-center mb-4">                
+                <div class="col-xl-4">
+                  <div class="form-group m-form__group align-items-center">
+                    <label class="form-label" for="type">{{l("type")}} *</label>
+            <data-type-combo class="mr-1" id="type" name="type" #typeIdinput="ngModel"
+            [(ngModel)] = "type" (ngModelChange)="getDataFields()" placeholder="اختر النوع">
+            </data-type-combo>
+                  </div>
+                </div>
+                <div class="col-xl-4">
+                  <div class="form-group m-form__group align-items-center">
+                     <label class="form-label" for="category">{{l("unit")}} *</label>
+        <data-unit-combo  class="mr-1" id="unit" name="unit" [(ngModel)]="unit" (ngModelChange)="getDataFields()"
+        placeholder="اختر الوحدة">
+        </data-unit-combo>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+  
+          <div class="row align-items-center">
+            <!--<Grid-Start>-->
+            <div class="col-12" [busyIf]="gridHelper.isLoading">
+              <kendo-grid #grid [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip"
+                [sort]="gridHelper.state.sort" [sortable]="true" [pageable]="gridHelper.pagerSettings"
+                (dataStateChange)="getDataFields($event)" [resizable]="gridHelper.resizable" [loading]="gridHelper.isLoading"
+                style="height: auto;">
+                <kendo-grid-column [width]="55" [resizable]="false"
+                  [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataFields.Edit', 'Pages.Administration.Users.ChangePermissions', 'Pages.CompanyData.DataFields.Delete')">
+                  <ng-template kendoGridCellTemplate let-dataItem>
+                    <button mat-icon-button [matMenuTriggerFor]="menu">
+                      <i class="fas fa-bars fs-3"></i>
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <button mat-menu-item *ngIf="isGranted('Pages.CompanyData.DataFields.Edit' )"
+                        (click)="editDataField(dataItem.id)">{{'Edit' |
+                        localize}}</button>
+                      <button mat-menu-item *ngIf="isGranted('Pages.CompanyData.DataFields.Delete')"
+                        (click)=" deleteDataField(dataItem)">{{'Delete' |
+                        localize}}</button>
+                    </mat-menu>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="id" [title]="l('id')" [width]="150">
+                </kendo-grid-column>
+                <kendo-grid-column field="name" [title]="l('name')" [width]="150">
+                </kendo-grid-column>
+                <kendo-grid-column field="sourceName" [title]="l('sourceName')" [width]="150">
+                </kendo-grid-column>
+                <kendo-grid-column field="categoryName" [title]="l('categoryName')" [width]="150">
+                </kendo-grid-column>
+                <kendo-grid-column field="type" [title]="l('type')" [width]="150">
+                </kendo-grid-column>
+                <kendo-grid-column field="unitName" [title]="l('unitName')" [width]="150">
+                </kendo-grid-column>
+                <kendo-grid-column field="description" [title]="l('description')" [width]="150">
+                </kendo-grid-column>
+              </kendo-grid>
+            </div>
+            <!--<Grid-End>-->
+          </div>
+        </div>
+      </div>
+    </div>
+    <app-create-or-edit-data-field-modal #createOrEditDataFieldsModal (modalSave)="getDataFields()"></app-create-or-edit-data-field-modal>
+  </div>

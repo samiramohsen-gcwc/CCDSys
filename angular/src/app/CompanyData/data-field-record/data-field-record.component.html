@@ -1,0 +1,151 @@
+
+
+<div [@routerTransition]>
+    <sub-header [title]="'FieldTitle' | localize">
+      <div role="actions">
+        <button (click)="createDataFieldRecord(1)" class="btn btn-sm btn-flex btn-light-primary fw-bolder"
+        [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataFieldRecords.Create')">
+          <i class="fa-duotone fa-plus"></i> {{"MonthlyFieldRecordCreateNew" | localize}}
+        </button>
+        <button (click)="createDataFieldRecord(2)" class="btn btn-sm btn-flex btn-light-primary fw-bolder"
+        [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataFieldRecords.Create')">
+          <i class="fa-duotone fa-plus"></i> {{"QuarterFieldRecordCreateNew" | localize}}
+        </button>
+        <button (click)="createDataFieldRecord(3)" class="btn btn-sm btn-flex btn-light-primary fw-bolder"
+        [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataFieldRecords.Create')">
+          <i class="fa-duotone fa-plus"></i> {{"YearlyFieldRecordCreateNew" | localize}}
+        </button>
+      </div>
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+      <div class="card card-customuser gutter-b">
+        <div class="card-body">
+          <form class="form" autocomplete="new-password">
+            <div class="row mb-12">
+              <!--<div>
+              <div class="row align-items-center mb-4">-->
+                <div class="col-xl-4">
+                  <div class="form-group m-form__group align-items-center">
+                    <div class="input-group input-group-solid mb-5">
+                      <label class="form-label"></label>
+                      <input [(ngModel)]="filterText" name="filterText" autoFocus class="form-control" [placeholder]="l('SearchWithThreeDot')"
+                        type="text">
+                      <button (click)="getDataFieldRecords()" class="btn btn-icon btn-light-primary" type="submit">
+                        <i class="fas fa-search" [attr.aria-label]="l('Search')"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xl-4">
+                  <div class="form-group">
+                                            <label class="form-label" for="FinancialYearId">{{l("financialYear")}} *</label>
+                <data-financial-year-combo class="mr-1" id="FinancialYearId" name="FinancialYearId"  [(ngModel)]="financialYear"
+            placeholder="اختر السنة المالية" (ngModelChange)="getDataFieldRecords()">
+
+            </data-financial-year-combo>
+                  </div>
+                </div>
+                <div class="col-xl-4">
+                  <div class="form-group">
+                                            <label class="form-label" for="DataMonth">{{l("dataMonth")}} *</label>
+                            <data-month-combo class="mr-1" id="DataMonth" name="DataMonth" [(ngModel)]="dataMonth"
+            (ngModelChange)="getDataFieldRecords()" placeholder="اختر الشهر">
+
+            </data-month-combo>
+                      </div> </div>
+              <!--/div>
+            </div>-->
+            </div>
+            <div class="row mb-12">
+              <div class="col-xl-4">
+                <div class="form-group">
+                                            <label class="form-label" for="category">{{l("category")}} *</label>
+        <data-category-combo  class="mr-1" id="category" name="category" [(ngModel)]="category" (ngModelChange)="getDataFieldRecords()"
+        placeholder="اختر التصنيف">
+        </data-category-combo>
+                                        </div>
+              </div>
+              <div class="col-xl-4">
+                <div class="form-group">
+                                            <label class="form-label" for="type">{{l("type")}} *</label>
+            <data-type-combo class="mr-1" id="type" name="type" #typeIdinput="ngModel"
+            [(ngModel)] = "type" (ngModelChange)="getDataFieldRecords()" placeholder="اختر النوع">
+            </data-type-combo>
+                                        </div>
+              </div>
+              <div class="col-xl-4">
+                <div class="form-group">
+                                            <label class="form-label" for="quarter">{{l("quarter")}} *</label>
+            <data-quarter-combo id="quarter" name="quarter" class="mr-1" [(ngModel)] = "quarter" (ngModelChange)="getDataFieldRecords()"
+            [disabled]="type!=2">
+                    </data-quarter-combo>
+                                        </div>
+              </div>
+            </div>
+          </form>
+            <div class="row align-items-center">
+            <!--<Grid-Start>-->
+            <div class="col-12" [busyIf]="gridHelper.isLoading">
+              <kendo-grid #grid [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip"
+                [sort]="gridHelper.state.sort" [sortable]="true" [pageable]="gridHelper.pagerSettings"
+                (dataStateChange)="getDataFieldRecords($event)" [resizable]="gridHelper.resizable" [loading]="gridHelper.isLoading"
+                style="height: auto;">
+  
+                <kendo-grid-column [width]="55" [resizable]="false"
+                  [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataFieldRecords.Edit', 'Pages.Administration.Users.ChangePermissions', 'Pages.CompanyData.DataFieldRecords.Delete')">
+                  <ng-template kendoGridCellTemplate let-dataItem>
+                    <button mat-icon-button [matMenuTriggerFor]="menu">
+                      <i class="fas fa-bars fs-3"></i>
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <button mat-menu-item *ngIf="isGranted('Pages.CompanyData.DataFieldRecords.Edit' )"
+                        (click)="editDataFieldRecord(dataItem.id)">{{'Edit' |
+                        localize}}</button>
+                      <button mat-menu-item *ngIf="isGranted('Pages.CompanyData.DataFieldRecords.Delete')"
+                        (click)=" deleteDataFieldRecord(dataItem)">{{'Delete' |
+                        localize}}</button>
+                    </mat-menu>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="id" [title]="l('id')" [width]="150" hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="createdUserName" [title]="l('createdUserName')" [width]="100" >
+                </kendo-grid-column>
+                <kendo-grid-column field="dataTypeId" [title]="l('dataTypeId')" [width]="100"   hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataTypeName" [title]="l('dataTypeName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataCategoryId" [title]="l('dataCategoryId')" [width]="100"   hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataCategoryName" [title]="l('dataCategoryName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataFieldId" [title]="l('dataFieldId')" [width]="100"  hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataFieldName" [title]="l('dataFieldName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="value" [title]="l('value')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataUnitId" [title]="l('dataUnitId')" [width]="100"  hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataUnitName" [title]="l('dataUnitName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="year" [title]="l('year')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataMonthText" [title]="l('dataMonthText')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="note" [title]="l('note')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="quarter" [title]="l('Quarter')" [width]="100"  hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="quarterName" [title]="l('quarterName')" [width]="100">
+                </kendo-grid-column>
+              </kendo-grid>
+            </div>
+            <!--<Grid-End>-->
+          </div>
+
+      </div>
+      </div>
+    </div>
+    <!--<app-create-or-edit-data-field-record-modal #createOrEditDataFieldRecordsModal (modalSave)="getDataFieldRecords()"></app-create-or-edit-data-field-record-modal>-->
+  </div>
+

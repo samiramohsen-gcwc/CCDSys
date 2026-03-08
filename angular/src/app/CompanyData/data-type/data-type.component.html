@@ -1,0 +1,45 @@
+
+<div [@routerTransition]>
+    <sub-header [title]="'TypeTitle' | localize">
+     
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+      <div class="card card-customuser gutter-b">
+        <div class="card-body">
+          <form class="form" autocomplete="new-password">
+            <div>
+              <div class="row align-items-center mb-4">
+                <div class="col-xl-4">
+                  <div class="form-group m-form__group align-items-center">
+                    <div class="input-group input-group-solid mb-5">
+                      <input [(ngModel)]="filterText" name="filterText" autoFocus class="form-control" [placeholder]="l('SearchWithThreeDot')"
+                        type="text">
+                      <button (click)="getDataTypes()" class="btn btn-icon btn-light-primary" type="submit">
+                        <i class="fas fa-search" [attr.aria-label]="l('Search')"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+  
+          <div class="row align-items-center">
+            <!--<Grid-Start>-->
+            <div class="col-12" [busyIf]="gridHelper.isLoading">
+              <kendo-grid #grid [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip"
+                [sort]="gridHelper.state.sort" [sortable]="true" [pageable]="gridHelper.pagerSettings"
+                (dataStateChange)="getDataTypes($event)" [resizable]="gridHelper.resizable" [loading]="gridHelper.isLoading"
+                style="height: auto;">
+  
+                <kendo-grid-column field="id" [title]="l('id')" [width]="150">
+                </kendo-grid-column>
+                <kendo-grid-column field="name" [title]="l('name')" [width]="150">
+                </kendo-grid-column>
+              </kendo-grid>
+            </div>
+            <!--<Grid-End>-->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

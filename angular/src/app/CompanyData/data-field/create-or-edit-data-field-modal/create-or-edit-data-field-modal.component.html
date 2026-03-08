@@ -1,0 +1,81 @@
+
+<div #createOrEditModal class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" role="dialog"
+    aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <form *ngIf="active" #FieldCreateForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+        <div class="modal-header">
+          <h4 class="modal-title">
+            <span *ngIf="Field.id">{{l("EditField")}}</span>
+            <span *ngIf="!Field.id">{{l("CreateNewField")}}</span>
+          </h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group row">
+            <div class="col-12 mb-4">
+              <label class="form-label" for="name">{{ "Name" | localize }} *</label>
+              <input id="name" #nameInput="ngModel"
+                    type="text" name="name"
+                    class="form-control" [(ngModel)]="Field.name"
+                    required maxlength="128"/>
+              <validation-messages [formCtrl]="nameInput"></validation-messages>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-12 mb-4">
+              <label class="form-label" for="sourceId">{{ "Source" | localize }} *</label>
+              <data-source-combo class="mr-1" id="sourceId" name="sourceId" #sourceIdInput="ngModel" required
+              [(ngModel)]="Field.sourceId"> </data-source-combo>
+              <validation-messages [formCtrl]="sourceIdInput"></validation-messages>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-12 mb-4">
+              <label class="form-label" for="categoryId">{{ "Category" | localize }} *</label>
+              <data-category-combo class="mr-1" id="categoryId" name="categoryId" #categoryIdInput="ngModel" required
+              [(ngModel)]="Field.categoryId"> </data-category-combo>
+              <validation-messages [formCtrl]="categoryIdInput"></validation-messages>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-12 mb-4">
+              <label class="form-label" for="typeId">{{ "Type" | localize }} *</label>
+              <data-type-combo class="mr-1" id="typeId" name="typeId" #typeIdInput="ngModel" required
+              [(ngModel)]="Field.typeId"> </data-type-combo>
+              <validation-messages [formCtrl]="typeIdInput"></validation-messages>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-12 mb-4">
+              <label class="form-label" for="unitId">{{ "Unit" | localize }} *</label>
+              <data-unit-combo class="mr-1" id="unitId" name="unitId" #unitIdInput="ngModel" required
+              [(ngModel)]="Field.unitId"> </data-unit-combo>
+              <validation-messages [formCtrl]="unitIdInput"></validation-messages>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-12 mb-4">
+              <label class="form-label" for="descriptionInput">{{ "Description" | localize }} </label>
+              <input id="descriptionInput" #descriptionInput="ngModel"
+                    type="text" name="descriptionInput"
+                    class="form-control" [(ngModel)]="Field.description"
+                    maxlength="128"/>
+              <validation-messages [formCtrl]="descriptionInput"></validation-messages>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary" [disabled]="!FieldCreateForm.form.valid"
+                  [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+            <span>{{l("Save")}}</span>
+          </button>
+          <button [disabled]="saving" type="button" class="btn btn-secondary font-weight-bold"
+                  (click)="close()">{{l("Cancel")}}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

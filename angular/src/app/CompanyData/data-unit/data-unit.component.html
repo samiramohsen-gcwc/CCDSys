@@ -1,0 +1,65 @@
+
+<div [@routerTransition]>
+    <sub-header [title]="'UnitTitle' | localize">
+      <div role="actions">
+        <button (click)="createUnit()" class="btn btn-sm btn-flex btn-light-primary fw-bolder" 
+        [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataUnits.Create')">
+          <i class="fa-duotone fa-plus"></i> {{"DataUnitCreateNew" | localize}}
+        </button>
+      </div>
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+      <div class="card card-customuser gutter-b">
+        <div class="card-body">
+          <form class="form" autocomplete="new-password">
+            <div>
+              <div class="row align-items-center mb-4">
+                <div class="col-xl-4">
+                  <div class="form-group m-form__group align-items-center">
+                    <div class="input-group input-group-solid mb-5">
+                      <input [(ngModel)]="filterText" name="filterText" autoFocus class="form-control" [placeholder]="l('SearchWithThreeDot')"
+                        type="text">
+                      <button (click)="getDataUnits()" class="btn btn-icon btn-light-primary" type="submit">
+                        <i class="fas fa-search" [attr.aria-label]="l('Search')"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+  
+          <div class="row align-items-center">
+            <!--<Grid-Start>-->
+            <div class="col-12" [busyIf]="gridHelper.isLoading">
+              <kendo-grid #grid [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip"
+                [sort]="gridHelper.state.sort" [sortable]="true" [pageable]="gridHelper.pagerSettings"
+                (dataStateChange)="getDataUnits($event)" [resizable]="gridHelper.resizable" [loading]="gridHelper.isLoading"
+                style="height: auto;">
+  
+                <kendo-grid-column [width]="55" [resizable]="false"
+                  [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataCategories.Edit', 'Pages.Administration.Users.ChangePermissions', 'Pages.CompanyData.DataCategories.Delete')">
+                  <ng-template kendoGridCellTemplate let-dataItem>
+                    <button mat-icon-button [matMenuTriggerFor]="menu">
+                      <i class="fas fa-bars fs-3"></i>
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <button mat-menu-item *ngIf="isGranted('Pages.CompanyData.DataCategories.Edit' )"
+                        (click)="editUnit(dataItem.id)">{{'Edit' | localize}}</button>
+                      <button mat-menu-item *ngIf="isGranted('Pages.CompanyData.DataCategories.Delete')"
+                        (click)=" deleteUnit(dataItem)">{{'Delete' | localize}}</button>
+                    </mat-menu>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="id" [title]="l('id')" [width]="150">
+                </kendo-grid-column>
+                <kendo-grid-column field="name" [title]="l('name')" [width]="150">
+                </kendo-grid-column>
+              </kendo-grid>
+            </div>
+            <!--<Grid-End>-->
+          </div>
+        </div>
+      </div>
+    </div>
+    <app-create-or-edit-data-unit-modal #createOrEditDataUnitsModal (modalSave)="getDataUnits()"></app-create-or-edit-data-unit-modal>
+  </div>

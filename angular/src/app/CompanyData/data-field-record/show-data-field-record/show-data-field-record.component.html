@@ -1,0 +1,168 @@
+
+<div [@routerTransition]>
+    <sub-header [title]="'FieldTitle' | localize">
+    </sub-header>
+    <div id="kt_content_container" class="container-fluid">
+    <div class="card card-customuser gutter-b">
+        <div class="card-body">
+        <form class="form" autocomplete="new-password">
+            <div class="d-flex flex-stack text-center">
+            <h4>
+            <span>{{"Category" | localize}}<span *ngIf="categoryName"> - {{categoryName}}</span></span>
+        </h4>
+        </div>
+            <div class="row mb-12">
+            <!--<div>
+            <div class="row align-items-center mb-4">-->
+                <div class="col-xl-4">
+                <div class="form-group m-form__group align-items-center">
+                    <div class="input-group input-group-solid mb-5">
+                    <input [(ngModel)]="filterText" name="filterText" autoFocus class="form-control" [placeholder]="l('SearchWithThreeDot')"
+                        type="text">
+                    <button (click)="getDataFieldRecordsByCategoryId()" class="btn btn-icon btn-light-primary" type="submit">
+                        <i class="fas fa-search" [attr.aria-label]="l('Search')"></i></button>
+                    </div>
+                </div>
+                </div>
+            <!--/div>
+            </div>-->
+            <div class="col-xl-4">
+            <data-financial-year-combo class="mr-1" id="FinancialYearId" name="FinancialYearId"  [(ngModel)]="financialYear"
+            placeholder="اختر السنة المالية" (ngModelChange)="getDataFieldRecordsByCategoryId()">
+
+            </data-financial-year-combo>
+                        </div>
+                        <div class="col-xl-4">
+                            <data-month-combo class="mr-1" id="DataMonth" name="DataMonth" [(ngModel)]="dataMonth"
+            (ngModelChange)="getDataFieldRecordsByCategoryId()" placeholder="اختر الشهر">
+
+            </data-month-combo>
+                        </div>
+            </div>
+        </form>
+            <div class="row align-items-center">
+            <!--<Grid-Start>-->
+            <div class="col-12" [busyIf]="gridHelper.isLoading">
+            <kendo-grid #grid [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip"
+                [sort]="gridHelper.state.sort" [sortable]="true" [pageable]="gridHelper.pagerSettings"
+                (dataStateChange)="getDataFieldRecordsByCategoryId($event)" [resizable]="gridHelper.resizable" [loading]="gridHelper.isLoading"
+                style="height: auto;">
+                <kendo-grid-column [width]="55" [resizable]="false"
+                [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataFieldRecords.Edit', 'Pages.Administration.Users.ChangePermissions', 'Pages.CompanyData.DataFieldRecords.Delete')">
+                </kendo-grid-column>
+                <kendo-grid-column [title]="l('dataTypeId')" field="dataTypeId" width="80" hidden="true"></kendo-grid-column>
+                <kendo-grid-column [title]="l('dataTypeName')" field="dataTypeName" width="150" hidden="true"></kendo-grid-column>
+                <kendo-grid-column field="id" [title]="l('id')" [width]="150" hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataFieldId" [title]="l('dataFieldId')" [width]="100"  hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataFieldName" [title]="l('dataFieldName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="value" [title]="l('value')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataUnitId" [title]="l('dataUnitId')" [width]="100"  hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataUnitName" [title]="l('dataUnitName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="finanicialYear" [title]="l('financialYear')" [width]="100">
+                </kendo-grid-column>
+            </kendo-grid>
+            </div>
+            <!--<Grid-End>-->
+        </div>
+
+        <!-- <div class="row align-items-center">
+            <Grid-Start>
+            <div class="col-12" [busyIf]="gridHelper.isLoading">
+            <kendo-grid #grid [data]="gridHelper.gridData" 
+            [groupable]="true" [group]="state.group"
+            [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip" [sortable]="true"  [pageable]="true"
+                        (dataStateChange)="getDataFieldRecordsByCategoryId($event)">
+    <kendo-grid-column field="dataFieldName" [title]="l('dataFieldName')" [width]="100"></kendo-grid-column>
+    <kendo-grid-column field="value" [title]="l('value')" [width]="100"></kendo-grid-column>
+    <kendo-grid-column field="dataUnitName" [title]="l('dataUnitName')" [width]="100"></kendo-grid-column>
+    <kendo-grid-column field="finanicialYear" [title]="l('finanicialYear')" [width]="100"></kendo-grid-column>
+    <kendo-grid-column field="id" [title]="l('id')" [width]="150" [hidden]="true"></kendo-grid-column>
+    <kendo-grid-column field="dataFieldId" [title]="l('dataFieldId')" [width]="100" [hidden]="true"></kendo-grid-column>
+    <kendo-grid-column field="dataUnitId" [title]="l('dataUnitId')" [width]="100" [hidden]="true"></kendo-grid-column>
+    <ng-template kendoGridGroupHeaderTemplate let-value="dataTypeName" let-field="dataTypeName">
+        <span *ngIf="field === 'dataTypeName'">
+        <strong>{{ value }}</strong>
+        </span>
+    </ng-template>
+
+</kendo-grid>
+            </div>
+        </div> -->
+
+<!-- <div class="row align-items-center">
+    
+    <div class="col-12" [busyIf]="gridHelper.isLoading">
+    <kendo-grid #grid [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip"
+        [sort]="gridHelper.state.sort" [sortable]="true" [pageable]="gridHelper.pagerSettings" (pageChange)="getDataFieldRecordsByCategoryId()" [resizable]="gridHelper.resizable" [loading]="gridHelper.isLoading"
+        class="main-grid" style="height: auto;">
+        <kendo-grid-column [title]="l('dataTypeId')" field="dataTypeId" width="80" hidden="true"></kendo-grid-column>
+        <kendo-grid-column [title]="l('dataTypeName')" field="dataTypeName" width="150"></kendo-grid-column>
+      <span *kendoGridDetailTemplate="let dataItem">
+            <kendo-grid #grid [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip"
+                [sort]="gridHelper.state.sort" [sortable]="true" [pageable]="gridHelper.pagerSettings"
+                (dataStateChange)="getDataFieldRecordsByCategoryId($event)" [resizable]="gridHelper.resizable" [loading]="gridHelper.isLoading"
+                style="height: auto;">  
+                <kendo-grid-column [width]="55" [resizable]="false"
+                [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataFieldRecords.Edit', 'Pages.Administration.Users.ChangePermissions', 'Pages.CompanyData.DataFieldRecords.Delete')">
+                </kendo-grid-column>
+                <kendo-grid-column [title]="l('dataTypeId')" field="dataTypeId" width="80" hidden="true"></kendo-grid-column>
+                <kendo-grid-column [title]="l('dataTypeName')" field="dataTypeName" width="150"></kendo-grid-column>
+                <kendo-grid-column field="id" [title]="l('id')" [width]="100" hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataFieldId" [title]="l('dataFieldId')" [width]="100"  hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataFieldName" [title]="l('dataFieldName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="value" [title]="l('value')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataUnitId" [title]="l('dataUnitId')" [width]="100"  hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataUnitName" [title]="l('dataUnitName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="finanicialYear" [title]="l('finanicialYear')" [width]="100">
+                </kendo-grid-column>
+            </kendo-grid>
+        </span>
+    </kendo-grid>
+</div>
+
+</div> -->
+
+<!-- <div class="row align-items-center">
+
+    <div class="col-12" [busyIf]="gridHelper.isLoading">
+    <kendo-grid #grid [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip"
+        [sort]="gridHelper.state.sort" [sortable]="true" [pageable]="gridHelper.pagerSettings" (pageChange)="getDataFieldRecordsByCategoryId()" [resizable]="gridHelper.resizable" [loading]="gridHelper.isLoading"
+        class="main-grid" style="height: auto;">
+        <kendo-grid-column [title]="l('dataTypeId')" field="dataTypeId" width="80" hidden="true"></kendo-grid-column>
+        <kendo-grid-column [title]="l('dataTypeName')" field="dataTypeName" width="150"></kendo-grid-column>
+      <span *kendoGridDetailTemplate="let dataItem">
+        <app-sub-grid-data [dataItem]="dataItem" (dataItemChange)="subGridChange()"></app-sub-grid-data>
+        </span>
+        </kendo-grid>
+        </div>
+</div> -->
+
+
+<!-- <kendo-grid [data]="gridView" [height]="400" [groupable]="true" [group]="groups" (groupChange)="onGroupChange($event)" [sortable]="true" [pageable]="true">
+
+    <kendo-grid-column field="dataFieldName" title="اسم البيان"></kendo-grid-column>
+    <kendo-grid-column field="dataUnitName" title="الوحدة"></kendo-grid-column>
+    <kendo-grid-column field="dataTypeName" title="نوع البيان"></kendo-grid-column>
+    <kendo-grid-column field="value" title="القيمة"></kendo-grid-column>
+    <kendo-grid-column field="finanicialYear" title="السنة المالية"></kendo-grid-column>
+
+</kendo-grid> -->
+
+</div>
+        </div>
+    </div>
+    <!--<app-create-or-edit-data-field-record-modal #createOrEditDataFieldRecordsModal (modalSave)="getDataFieldRecords()"></app-create-or-edit-data-field-record-modal>-->
+
+

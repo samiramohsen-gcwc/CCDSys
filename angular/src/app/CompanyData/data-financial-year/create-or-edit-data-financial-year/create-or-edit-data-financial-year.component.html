@@ -1,0 +1,56 @@
+
+<div [@routerTransition]>
+<sub-header [title]="'CreateNewFieldRecord' | localize" [description]="'' | localize">
+    <div role="actions">
+        <div role="actions" class="pg-actions">
+            <document-actions [form]="FinancialYearCreateForm" [isSavingEnabled]="true" [saving]="saving"
+                [backRouterLink]="['/app/CompanyData/data-financial-year']">
+            </document-actions>
+        </div>
+    </div>
+</sub-header>
+
+<div id="kt_content_container" class="container-fluid">
+    <div class="card card-customuser gutter-b">
+        <div class="card-body">
+        <form #FinancialYearCreateForm="ngForm" (ngSubmit)="save()" autocomplete="off">
+        <div class="modal-header">
+        <h4 class="modal-title">
+            <span *ngIf="FinancialYear.id">{{l("EditFinancialYear")}}</span>
+            <span *ngIf="!FinancialYear.id">{{l("CreateNewFinancialYear")}}</span>
+        </h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+        </div>
+        <div class="modal-body">
+        <div class="form-group row">
+                    <div class="col-12 mb-4">
+              <label class="form-label" for="name">{{l("name")}} *</label>
+            <input id="name" #nameInput="ngModel" type="text" name="name" class="form-control" [(ngModel)]="FinancialYear.name"
+                required maxlength="128"/>
+            <validation-messages [formCtrl]="nameInput"></validation-messages>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-12 mb-4">
+        <kendo-datepicker class="w-100" #uploadDateFromInput [readOnlyInput]="true"
+            calendarType="classic" id="uploadDateFrom" name="uploadDateFrom" [(ngModel)]="selectedDateFrom">
+            </kendo-datepicker>
+            <validation-messages [formCtrl]="uploadDateFromInput"></validation-messages>
+        </div>
+        </div>
+            <div class="form-group row">
+            <div class="col-12 mb-4">
+        <kendo-datepicker class="w-100" #uploadDateToInput  [readOnlyInput]="true"
+            calendarType="classic" id="uploadDateTo" name="uploadDateTo" [(ngModel)]="selectedDateTo">
+            </kendo-datepicker>
+            <validation-messages [formCtrl]="uploadDateToInput"></validation-messages>
+        </div>
+                </div>
+        </div>
+        </form>
+        </div>
+    </div>
+    </div>
+</div>
+
+

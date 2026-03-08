@@ -1,0 +1,24 @@
+<p>sub-grid-data works!</p>
+<kendo-grid #grid [data]="gridHelper.gridData" [pageSize]="gridHelper.state.take" [skip]="gridHelper.state.skip"
+                [sort]="gridHelper.state.sort" [sortable]="true" [pageable]="gridHelper.pagerSettings"
+                (dataStateChange)="getDataFieldRecordsByCategoryId($event)" [resizable]="gridHelper.resizable" [loading]="gridHelper.isLoading"
+                style="height: auto;">  
+                <kendo-grid-column [width]="55" [resizable]="false"
+                [hidden]="!isGrantedAny('Pages.Administration.Users.Impersonation', 'Pages.CompanyData.DataFieldRecords.Edit', 'Pages.Administration.Users.ChangePermissions', 'Pages.CompanyData.DataFieldRecords.Delete')">
+                </kendo-grid-column>
+                <kendo-grid-column field="id" [title]="l('id')" [width]="150" hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataFieldId" [title]="l('dataFieldId')" [width]="100"  hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataFieldName" [title]="l('dataFieldName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="value" [title]="l('value')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataUnitId" [title]="l('dataUnitId')" [width]="100"  hidden="true">
+                </kendo-grid-column>
+                <kendo-grid-column field="dataUnitName" [title]="l('dataUnitName')" [width]="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="finanicialYear" [title]="l('finanicialYear')" [width]="100">
+                </kendo-grid-column>
+            </kendo-grid>
+        

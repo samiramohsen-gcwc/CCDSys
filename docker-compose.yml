@@ -1,0 +1,73 @@
+# version: '3.9'
+
+# services:
+#   # db:
+#   #   build: ./postdb
+#   #   environment:
+#   #     - POSTGRES_PASSWORD=postgres
+#   #   ports:
+#   #     - 5432:5432
+  
+#   # api:
+#   #   build:
+#   #     context: .
+#   #     dockerfile: ./aspnet-core/Dockerfile
+#   #   restart: always
+#   #   ports:
+#   #     - 44311:44311
+
+#   front:
+#     build:
+#       context: .
+#       dockerfile: ./angular//Dockerfile
+#     ports:
+#       - 4200:4200
+#       # - 443:443
+#     # restart: always
+#     # volumes:
+#     #   - ./front/nginx/conf/:/etc/nginx/conf.d/:ro
+#     #   - /var/www/certbot:/var/www/certbot/:ro
+#     #   - /etc/letsencrypt/:/etc/nginx/ssl/:ro
+#     # depends_on:
+#     #   - api
+
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: abp-postgres
+    environment:
+      POSTGRES_DB: MyProjectDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: SMA_Po$tgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: aspnet-core/Dockerfile
+    container_name: abp-backend
+    depends_on:
+      - postgres
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=MyProjectDb;Username=postgres;Password=SMA_Po$tgres"
+    ports:
+      - "5000:80"
+
+  frontend:
+    build:
+      context: ./angular
+      dockerfile: Dockerfile
+    container_name: abp-frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  postgres_data:
